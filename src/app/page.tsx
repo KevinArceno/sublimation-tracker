@@ -29,7 +29,7 @@ export default function Home() {
                 SUBLI<span className="text-blue-600">TRACK</span>
               </p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                CIAGARSOrder tracking portal
+                CIAGARSCDOrder tracking portal
               </p>
             </div>
           </div>
