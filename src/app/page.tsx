@@ -29,7 +29,7 @@ export default function Home() {
                 SUBLI<span className="text-blue-600">TRACK</span>
               </p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                CIAGARSCDOrder tracking portal
+                CIAGARS Order tracking portal
               </p>
             </div>
           </div>
@@ -53,7 +53,7 @@ export default function Home() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-100 shadow-sm backdrop-blur">
               <Sparkles size={14} className="text-blue-300" />
-              CIAGARSProduction visibility made simple
+              CIAGARS Production visibility made simple
             </div>
 
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.04] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
