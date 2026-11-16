@@ -29,7 +29,7 @@ export default function Home() {
                 SUBLI<span className="text-blue-600">TRACK</span>
               </p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                Order tracking portal
+                CIAGARSOrder tracking portal
               </p>
             </div>
           </div>
@@ -39,7 +39,7 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="hidden sm:inline">Tracking system online</span>
+            <span className="hidden sm:inline">CIAGARS Tracking system online</span>
             <span className="sm:hidden">Online</span>
           </div>
         </div>
@@ -53,7 +53,7 @@ export default function Home() {
           <div>
             <div className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.07] px-3.5 py-2 text-[11px] font-bold uppercase tracking-[0.14em] text-blue-100 shadow-sm backdrop-blur">
               <Sparkles size={14} className="text-blue-300" />
-              Production visibility made simple
+              CIAGARSProduction visibility made simple
             </div>
 
             <h1 className="mt-6 max-w-3xl text-4xl font-black leading-[1.04] tracking-[-0.045em] text-white sm:text-5xl lg:text-6xl">
@@ -186,7 +186,7 @@ export default function Home() {
             </span>
             SUBLI<span className="-ml-2.5 text-blue-600">TRACK</span>
           </div>
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} Sublimation Order Tracking System</p>
+          <p className="text-xs text-slate-400">© {new Date().getFullYear()} CIAGARS Sublimation Order Tracking System</p>
           <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
             <ShieldCheck size={15} className="text-emerald-600" />
             Secure order lookup
