@@ -1,4 +1,3 @@
-
 "use server";
 
 import { getTrackingDatabase } from "@/lib/supabase-admin";
@@ -28,72 +27,71 @@ export type TrackingState = {
   order: TrackingOrder | null;
 };
 
+// A lookup by order number is a public lookup. Only return production information.
+// NEVER return customer contact details, addresses, prices, tracking codes, or internal IDs.
 export async function trackOrder(
   _previousState: TrackingState,
   formData: FormData
 ): Promise<TrackingState> {
-  const orderNumber = String(
-    formData.get("order_number") ?? ""
-  ).trim().toUpperCase();
+  const orderNumber = String(formData.get("order_number") ?? "")
+    .trim()
+    .toUpperCase();
 
-  const trackingCode = String(
-    formData.get("tracking_code") ?? ""
-  ).trim().toUpperCase();
-
-  // Validate inputs on the server.
-  if (
-    !orderNumber ||
-    !trackingCode ||
-    orderNumber.length > 50 ||
-    trackingCode.length > 100
-  ) {
+  if (!/^SUB-[A-Z0-9]{8,40}$/.test(orderNumber)) {
     return {
-      error: "Enter a valid order number and tracking code.",
+      error: "Please enter a valid order number (for example, SUB-XXXXXXXX).",
       order: null,
     };
   }
 
   try {
     const supabase = getTrackingDatabase();
+    // Run queries only on the server, with an explicit allowlist of columns.
+    const { data: order, error: orderError } = await supabase
+      .from("orders")
+      .select("id, order_number, status, order_date, due_date")
+      .eq("order_number", orderNumber)
+      .maybeSingle();
 
-    const { data, error } = await supabase.rpc(
-      "lookup_customer_order",
-      {
-        p_order_number: orderNumber,
-        p_tracking_code: trackingCode,
-      }
-    );
+    if (orderError) throw orderError;
 
-    if (error) {
-      console.error("TRACKING LOOKUP ERROR:", {
-        code: error.code,
-        message: error.message,
-      });
-
+    if (!order) {
       return {
-        error: "Tracking is temporarily unavailable. Please try again.",
+        error: "Order not found. Please check the order number and try again.",
         order: null,
       };
     }
 
-    if (!data) {
-      return {
-        error:
-          "Order not found. Please verify your order number and tracking code.",
-        order: null,
-      };
-    }
+    const [itemsResult, historyResult] = await Promise.all([
+      supabase
+        .from("order_items")
+        .select("product_name, quantity, size")
+        .eq("order_id", order.id),
+      supabase
+        .from("production_history")
+        .select("status, created_at")
+        .eq("order_id", order.id)
+        .order("created_at", { ascending: false })
+        .limit(100),
+    ]);
+
+    if (itemsResult.error) throw itemsResult.error;
+    if (historyResult.error) throw historyResult.error;
 
     return {
       error: "",
-      order: data as TrackingOrder,
+      order: {
+        order_number: order.order_number,
+        status: order.status,
+        order_date: order.order_date,
+        due_date: order.due_date,
+        items: itemsResult.data ?? [],
+        history: historyResult.data ?? [],
+      },
     };
   } catch (error) {
-    console.error(
-      "TRACKING SERVER ERROR:",
-      error instanceof Error ? error.message : "Unknown error"
-    );
-
+    // Log the error server-side, without logging user inputs or secret keys.
+    console.error("TRACKING SERVER ERROR:", error instanceof Error ? error.message : "Database request failed");
     return {
       error: "Tracking is temporarily unavailable. Please try again.",
       order: null,

@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState } from "react";
 import { useFormStatus } from "react-dom";
 import {
   AlertTriangle,
@@ -9,11 +9,8 @@ import {
   CheckCircle2,
   Circle,
   Clock3,
-  Eye,
-  EyeOff,
   Hash,
   Layers3,
-  LockKeyhole,
   PackageCheck,
   RotateCcw,
   Search,
@@ -101,7 +98,6 @@ function TrackingButton() {
 
 export default function TrackingExperience() {
   const [state, formAction] = useActionState(trackOrder, initialTrackingState);
-  const [showCode, setShowCode] = useState(false);
 
   const order = state.order;
   const isCancelled = order?.status === "cancelled";
@@ -123,18 +119,18 @@ export default function TrackingExperience() {
           <div className="max-w-xl">
             <div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.14em] text-blue-600">
               <ShieldCheck size={15} />
-              Secure order lookup
+              Track your order in seconds
             </div>
             <h2 className="mt-2 text-2xl font-black tracking-[-0.03em] text-slate-950 sm:text-3xl">Find your production status</h2>
-            <p className="mt-2 text-sm leading-6 text-slate-500">Use the order number and private tracking code provided with your order.</p>
+            <p className="mt-2 text-sm leading-6 text-slate-500">Enter your order number to see its latest production progress. No additional code needed.</p>
           </div>
 
           <div className="hidden rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500 lg:block">
-            <span className="font-bold text-slate-700">Tip:</span> Copy the details exactly as provided by the shop.
+            <span className="font-bold text-slate-700">Tip:</span> Find your order number on your receipt or message from CIAGARS.
           </div>
         </div>
 
-        <form action={formAction} className="mt-7 grid gap-4 md:grid-cols-[1fr_1fr_auto] md:items-end">
+        <form action={formAction} className="mt-7 grid gap-4 md:grid-cols-[minmax(0,1fr)_auto] md:items-end">
           <div>
             <label htmlFor="order_number" className="mb-2 block text-xs font-extrabold text-slate-700">
               Order number
@@ -155,41 +151,12 @@ export default function TrackingExperience() {
             </div>
           </div>
 
-          <div>
-            <label htmlFor="tracking_code" className="mb-2 block text-xs font-extrabold text-slate-700">
-              Private tracking code
-            </label>
-            <div className="relative">
-              <LockKeyhole size={18} className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-slate-400" />
-              <input
-                id="tracking_code"
-                name="tracking_code"
-                type={showCode ? "text" : "password"}
-                required
-                maxLength={100}
-                autoComplete="off"
-                spellCheck={false}
-                placeholder="Enter your tracking code"
-                className="min-h-14 w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-12 text-sm font-semibold text-slate-950 outline-none transition placeholder:font-normal placeholder:text-slate-400 hover:border-slate-300 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
-              />
-              <button
-                type="button"
-                onClick={() => setShowCode((value) => !value)}
-                aria-label={showCode ? "Hide tracking code" : "Show tracking code"}
-                aria-pressed={showCode}
-                className="absolute right-2.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-300"
-              >
-                {showCode ? <EyeOff size={18} /> : <Eye size={18} />}
-              </button>
-            </div>
-          </div>
-
           <TrackingButton />
         </form>
 
         <div className="mt-4 flex items-center gap-2 text-xs text-slate-400">
-          <LockKeyhole size={14} />
-          Your tracking code is required before any order details are displayed.
+          <ShieldCheck size={14} />
+          Keep your order number safe. Anyone with the number can view its production status.
         </div>
 
         {state.error && (
