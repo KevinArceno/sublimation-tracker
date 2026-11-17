@@ -2,7 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "CIAGARS Sublimation Tracker",
+  title: "CIAGARS|Tracker",
   description: "Securely track your sublimation order from design through production and pickup.",
   icons: {
     icon: '/icon.png',
