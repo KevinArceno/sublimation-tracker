@@ -192,12 +192,22 @@ export default function Home() {
               Developed by Mackenry Kevin Arceno
             </span>
             <a
-              href="https://sublimation-tracker.vercel.app/"
+              href="https://mackevinry-arceno-portfolio-mkba.vercel.app/"
               target="_blank"
               rel="noopener noreferrer"
               className="font-medium text-blue-600 underline-offset-4 transition hover:text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
             >
-              sublimation-tracker.vercel.app
+              PORTFOLIO
+            </a>
+          </div>
+          <div className="flex flex-col items-center gap-1 text-xs text-slate-500 sm:items-end">
+            <a
+              href="https://github.com/KevinArceno/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-blue-600 underline-offset-4 transition hover:text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              Github 👈
             </a>
           </div>
         </div>
