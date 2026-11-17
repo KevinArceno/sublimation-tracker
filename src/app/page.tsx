@@ -29,7 +29,7 @@ export default function Home() {
                 SUBLI<span className="text-blue-600">TRACK</span>
               </p>
               <p className="mt-1 text-[9px] font-bold uppercase tracking-[0.18em] text-slate-400">
-                Order tracking portal
+                CIAGARS tracking portal
               </p>
             </div>
           </div>
@@ -39,7 +39,7 @@ export default function Home() {
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-50" />
               <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
             </span>
-            <span className="hidden sm:inline">Tracking system online</span>
+            <span className="hidden sm:inline">CIAGARS Tracking system</span>
             <span className="sm:hidden">Online</span>
           </div>
         </div>
@@ -186,11 +186,20 @@ export default function Home() {
             </span>
             SUBLI<span className="-ml-2.5 text-blue-600">TRACK</span>
           </div>
-          <p className="text-xs text-slate-400">© {new Date().getFullYear()} Sublimation Order Tracking System</p>
-          <span className="flex items-center gap-1.5 text-xs font-semibold text-slate-500">
-            <ShieldCheck size={15} className="text-emerald-600" />
-            Simple order lookup
-          </span>
+          <p className="text-xs text-slate-400">© {new Date().getFullYear()} CIAGARS Order Tracking System</p>
+          <div className="flex flex-col items-center gap-1 text-xs text-slate-500 sm:items-end">
+            <span className="font-semibold text-slate-700">
+              Developed by Mackenry Kevin Arceno
+            </span>
+            <a
+              href="https://sublimation-tracker.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-blue-600 underline-offset-4 transition hover:text-blue-700 hover:underline focus-visible:rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600"
+            >
+              sublimation-tracker.vercel.app
+            </a>
+          </div>
         </div>
       </footer>
     </main>
